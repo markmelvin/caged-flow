@@ -77,10 +77,18 @@ b.shape-C, .shape-C { color: var(--shape-C); } .shape-A { color: var(--shape-A);
   .nav a { flex-direction: column; gap: 0; padding: 4px 6px; font-size: 0.68rem; }
   .nav a.on { box-shadow: none; background: transparent; color: var(--accent); }
   .nav .ni { font-size: 1.2rem; }
-  main { padding-bottom: 80px !important; }
+  main { padding-bottom: 16px !important; }
+  body .support { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
-main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
+main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 24px; }
+.support {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+  padding: 0 16px 28px; color: var(--muted); text-align: center;
+}
+.support .btn { border-color: var(--accent); }
+/* Nothing to distract from a drill in progress. */
+body.focus .support { display: none; }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 16px; margin-bottom: 14px;
